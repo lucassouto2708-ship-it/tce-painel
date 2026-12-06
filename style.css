@@ -46,9 +46,10 @@ a{color:var(--brand)}
 .busca{flex:1;min-width:200px;max-width:340px;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:var(--r);font:inherit;font-size:13px;background:var(--surface-2);color:var(--ink)}
 .busca::placeholder{color:var(--muted)}
 .who{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;height:56px}
-.who .btn{height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
-.btn.icon{width:34px;padding:0}
-.btn.icon svg{width:17px;height:17px;display:block}
+.who .btn{height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+.who .btn.icon{padding:0}
+.btn.icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex:none}
+.btn.icon svg{width:20px;height:20px;display:block;flex:none}
 .btn.icon.tema svg.lua{display:none}
 :root[data-tema="dark"] .btn.icon.tema svg.sol{display:none}
 :root[data-tema="dark"] .btn.icon.tema svg.lua{display:block}
@@ -149,7 +150,7 @@ td small{font-size:12px}
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:6px}
 .login-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 .login-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.login-head .btn.icon{height:34px}
+.login-head .btn.icon{height:36px}
 .login-card h1{margin:0;color:var(--brand);font-size:22px;font-weight:700;letter-spacing:-.015em}
 .login-card p{margin:0}
 .login-card label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--muted)}
