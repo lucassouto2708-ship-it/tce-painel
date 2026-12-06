@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel TCE-MG</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <h1>Painel TCE-MG</h1>
+    <p class="muted">Acompanhamento das prestações de contas das prefeituras</p>
+    <label>E-mail<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Entrar</button>
+    <p id="lErro" class="erro" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <a class="brand" href="#/">Painel TCE-MG</a>
+    <nav>
+      <a href="#/" data-nav="home">Visão geral</a>
+      <a href="#/mov" data-nav="mov">Movimentações</a>
+      <a href="#/usuarios" data-nav="usuarios" id="navUsuarios" hidden>Usuários</a>
+    </nav>
+    <input id="busca" class="busca" type="search" placeholder="Buscar nº do processo ou prefeitura…">
+    <div class="who"><span id="quem"></span><button class="btn small" id="sair">Sair</button></div>
+  </header>
+  <main id="view"></main>
+  <footer class="foot">Dados públicos do TCE-MG, coletados 2x ao dia.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
