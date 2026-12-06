@@ -4,11 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel TCE-MG</title>
-<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-tema",t)}catch(e){}</script>
+<script>
+// Tema claro/escuro: aplica o salvo e alterna ao clicar no botão (sol/lua). Fica aqui, fora do app.js, para funcionar sempre.
+(function(){
+  var h=document.documentElement;
+  try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")h.setAttribute("data-tema",t)}catch(e){}
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest("[data-tema-btn]"))return;
+    var atual=h.getAttribute("data-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var novo=atual==="dark"?"light":"dark";
+    h.setAttribute("data-tema",novo);
+    try{localStorage.setItem("tema",novo)}catch(e){}
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -49,6 +62,6 @@
   <p class="foot">Dados públicos do TCE-MG, coletados 2x ao dia.</p>
   <footer class="credito">Desenvolvido por <a href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">Lucas Souto</a></footer>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
