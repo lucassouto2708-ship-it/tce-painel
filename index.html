@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel TCE-MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -17,11 +20,13 @@
     <button class="btn primary" type="submit">Entrar</button>
     <p id="lErro" class="erro" role="alert"></p>
   </form>
+  <footer class="credito">Desenvolvido por <a href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">Lucas Souto</a></footer>
 </div>
 
 <div id="app" hidden>
   <header class="top">
     <a class="brand" href="#/">Painel TCE-MG</a>
+    <a class="cred-top" href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">por <b class="brilho">Lucas Souto</b></a>
     <nav>
       <a href="#/" data-nav="home">Visão geral</a>
       <a href="#/mov" data-nav="mov">Movimentações</a>
@@ -31,7 +36,8 @@
     <div class="who"><span id="quem"></span><button class="btn small" id="sair">Sair</button></div>
   </header>
   <main id="view"></main>
-  <footer class="foot">Dados públicos do TCE-MG, coletados 2x ao dia.</footer>
+  <p class="foot">Dados públicos do TCE-MG, coletados 2x ao dia.</p>
+  <footer class="credito">Desenvolvido por <a href="https://lucas-souto-sites.vercel.app/" target="_blank" rel="noopener">Lucas Souto</a></footer>
 </div>
 <script src="app.js"></script>
 </body>

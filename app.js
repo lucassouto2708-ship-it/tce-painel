@@ -52,7 +52,7 @@ function tagProcesso(p) {
   if (p.dias !== null && p.dias <= 7) return '<span class="tag ok">Movimentou</span>';
   return "";
 }
-const linkProc = (p) => `<a href="#/proc/${encodeURIComponent(p.numero)}">${esc(p.numero)}</a>`;
+const linkProc = (p) => `<a class="num" href="#/proc/${encodeURIComponent(p.numero)}">${esc(p.numero)}</a>`;
 const rotuloProc = (p) => (p.exercicio ? `Exercício ${esc(p.exercicio)}` : esc(p.descricao));
 const prefeituras = () => [...new Set(S.processos.map((p) => p.prefeitura))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 const acompanhados = (pref) => S.processos.filter((p) => p.acompanhar && (!pref || p.prefeitura === pref));
