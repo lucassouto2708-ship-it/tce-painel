@@ -271,6 +271,18 @@ $("#busca").addEventListener("keydown", (e) => {
 });
 window.addEventListener("hashchange", rotear);
 
+// ---------------------------------------------------------------- tema (claro/escuro)
+function temaAtual() {
+  const t = document.documentElement.getAttribute("data-tema");
+  return t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-tema-btn]")) return;
+  const novo = temaAtual() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-tema", novo);
+  try { localStorage.setItem("tema", novo); } catch (_) {}
+});
+
 // ---------------------------------------------------------------- sessão
 async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
