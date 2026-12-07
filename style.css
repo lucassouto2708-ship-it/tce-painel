@@ -113,7 +113,16 @@ a.card:hover{border-color:var(--brand);background:var(--brand-soft)}
 .card .row b .tag{margin-right:-6px}
 
 /* destaque de quem teve movimentação nos últimos 7 dias */
-.card.mov{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+/* borda com gradiente girando (inspirado no "bg animate" do cult-ui).
+   2px de borda e 1px a menos de padding: o conteúdo fica alinhado com os outros cards */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes giro{to{--giro:360deg}}
+.card.mov,a.card.mov:hover{border:2px solid transparent;padding:11px 15px;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,
+    conic-gradient(from var(--giro),color-mix(in srgb,var(--ok) 25%,var(--surface)),var(--ok) 20%,#5ff0b4 28%,var(--ok) 36%,color-mix(in srgb,var(--ok) 25%,var(--surface)) 60%,var(--ok) 80%,color-mix(in srgb,var(--ok) 25%,var(--surface))) border-box;
+  box-shadow:0 0 18px color-mix(in srgb,var(--ok) 28%,transparent);animation:giro 3.5s linear infinite}
+a.card.mov:hover{box-shadow:0 0 26px color-mix(in srgb,var(--ok) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){.card.mov{animation:none}}
 .card .row.mov>span{color:var(--ok);font-weight:700}
 .card .row.mov .tag{background:var(--ok);color:var(--surface)}
 .kpi.mov{border-color:var(--ok);background:var(--ok-bg)}
