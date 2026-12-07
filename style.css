@@ -111,6 +111,11 @@ a.card:hover{border-color:var(--brand);background:var(--brand-soft)}
 .card .row b{display:inline-flex;align-items:center;justify-content:flex-end;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
 /* a etiqueta do contador avança 6px para a direita: assim o DÍGITO fica alinhado com os números das outras linhas */
 .card .row b .tag{margin-right:-6px}
+/* seta ↳: Movimentações e Parados fazem parte dos Processos acompanhados */
+.card .row.dentro>span{display:inline-flex;align-items:center;gap:6px;padding-left:2px}
+.card .row.dentro>span::before{content:"";width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat;
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4v7a4 4 0 0 0 4 4h11'/%3E%3Cpath d='m15 10 5 5-5 5'/%3E%3C/svg%3E")}
 
 /* destaque de quem teve movimentação nos últimos 7 dias */
 /* borda com gradiente girando (inspirado no "bg animate" do cult-ui).

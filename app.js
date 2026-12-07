@@ -89,8 +89,8 @@ function telaHome() {
     const ultData = ps.map((p) => p.ult?.data_origem).filter(Boolean).sort().pop();
     return `<a class="card${m7 ? " mov" : ""}" href="#/pref/${encodeURIComponent(nome)}"><h4>${esc(nome)}</h4>
       <div class="row"><span>Processos acompanhados</span><b>${ps.length}</b></div>
-      <div class="row${m7 ? " mov" : ""}"><span>Movimentações (7 dias)</span><b>${m7 ? `<span class="tag ok">${m7}</span>` : "0"}</b></div>
-      <div class="row"><span>Parados</span><b>${par ? `<span class="tag warn">${par}</span>` : "0"}</b></div>
+      <div class="row dentro${m7 ? " mov" : ""}"><span>Movimentações (7 dias)</span><b>${m7 ? `<span class="tag ok">${m7}</span>` : "0"}</b></div>
+      <div class="row dentro"><span>Parados</span><b>${par ? `<span class="tag warn">${par}</span>` : "0"}</b></div>
       <div class="row"><span>Última movimentação</span><b>${fmtD(ultData)}</b></div></a>`;
   }).join("");
 
