@@ -87,9 +87,9 @@ function telaHome() {
     const m7 = mov7.filter((t) => S.porNum.get(t.numero).prefeitura === nome).length;
     const par = ps.filter((p) => p.parado).length;
     const ultData = ps.map((p) => p.ult?.data_origem).filter(Boolean).sort().pop();
-    return `<a class="card" href="#/pref/${encodeURIComponent(nome)}"><h4>${esc(nome)}</h4>
+    return `<a class="card${m7 ? " mov" : ""}" href="#/pref/${encodeURIComponent(nome)}"><h4>${esc(nome)}</h4>
       <div class="row"><span>Processos acompanhados</span><b>${ps.length}</b></div>
-      <div class="row"><span>Movimentações (7 dias)</span><b>${m7}</b></div>
+      <div class="row${m7 ? " mov" : ""}"><span>Movimentações (7 dias)</span><b>${m7 ? `<span class="tag ok">${m7}</span>` : "0"}</b></div>
       <div class="row"><span>Parados</span><b>${par ? `<span class="tag warn">${par}</span>` : "0"}</b></div>
       <div class="row"><span>Última movimentação</span><b>${fmtD(ultData)}</b></div></a>`;
   }).join("");
@@ -99,7 +99,7 @@ function telaHome() {
   <div class="kpis">
     <div class="kpi"><b>${prefeituras().length}</b><span>prefeituras</span></div>
     <div class="kpi"><b>${ac.length}</b><span>processos acompanhados</span></div>
-    <div class="kpi"><b>${mov7.length}</b><span>movimentações nos últimos 7 dias</span></div>
+    <div class="kpi ${mov7.length ? "mov" : ""}"><b>${mov7.length}</b><span>movimentações nos últimos 7 dias</span></div>
     <div class="kpi ${parados.length ? "alert" : ""}"><b>${parados.length}</b><span>parados há mais de ${limiar()} dias</span></div>
     <div class="kpi"><b style="font-size:17px">${fmtTs(ult?.fim || ult?.inicio)}</b><span>última verificação ${erros.length ? "(com erros)" : "sem erros"}</span></div>
   </div>

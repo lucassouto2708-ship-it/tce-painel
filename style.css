@@ -112,6 +112,13 @@ a.card:hover{border-color:var(--brand);background:var(--brand-soft)}
 /* a etiqueta do contador avança 6px para a direita: assim o DÍGITO fica alinhado com os números das outras linhas */
 .card .row b .tag{margin-right:-6px}
 
+/* destaque de quem teve movimentação nos últimos 7 dias */
+.card.mov{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .row.mov>span{color:var(--ok);font-weight:700}
+.card .row.mov .tag{background:var(--ok);color:var(--surface)}
+.kpi.mov{border-color:var(--ok);background:var(--ok-bg)}
+.kpi.mov b,.kpi.mov span{color:var(--ok)}
+
 /* painéis e tabelas */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
 .tablewrap{overflow-x:auto}
